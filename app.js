@@ -15,6 +15,14 @@ const TEAM_SIZE = 6;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = (id) => "#" + String(id).padStart(4, "0");
+  const TRAIT_LABEL = {
+    mythical: "Mythicals", legendary: "Legendaries", ultra: "Ultra Beasts", paradox: "Paradox Pokémon",
+    baby: "Baby Pokémon", friendship: "Friendship evolutions", trade: "Trade evolutions", stone: "Stone evolutions",
+    special: "Weird evolution methods", middle: "Middle evolutions", unevolved: "Unevolved picks",
+    pseudo: "Pseudo-legendaries", starter: "Starters", fossil: "Fossils", underdog: "Low-stat underdogs",
+    single: "Pokémon that never evolve", stat_atk: "High Attack", stat_def: "High Defense", stat_spa: "High Sp. Atk",
+    stat_spd: "High Sp. Def", stat_spe: "High Speed", stat_hp: "High HP", heavy: "Heavyweights", tiny: "Tiny Pokémon",
+  };
   const typeChip = (t) => `<span class="type" style="--c:${TYPES[t].color}">${t}</span>`;
 
   function sprite(p, cls = "") {
@@ -106,7 +114,22 @@ const TEAM_SIZE = 6;
   // ---------- RESULT ----------
   function showResult(ids) {
     const r = Z.read(ids);
-    const bar = (d) => `<div class="bar"><span class="bar-label">${d.label}</span><span class="bar-track"><span class="bar-fill" style="width:${Math.round(d.value * 100)}%;background:${d.color}"></span></span></div>`;
+    const bar = (d, i) => {
+      const D = window.DIMS[d.key];
+      const types = Object.keys(TYPES).filter((t) => (TYPES[t].dims[d.key] || 0) >= 1).map((t) => typeChip(t)).join("");
+      const traits = Object.keys(window.TRAIT_LINES).filter((t) => (window.TRAIT_LINES[t].dims[d.key] || 0) >= 1 && TRAIT_LABEL[t]).map((t) => TRAIT_LABEL[t]);
+      const mine = r.picks.map((x) => ({ n: x.p.name, v: x.dims[d.key] || 0 })).filter((x) => x.v >= 1).sort((a, b) => b.v - a.v).slice(0, 3).map((x) => x.n);
+      return `<details class="bar-item">
+        <summary class="bar"><span class="bar-label">${D.glyph} ${d.label}</span><span class="bar-track"><span class="bar-fill" style="width:${Math.round(d.value * 100)}%;background:${d.color}"></span></span><span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="bar-body" style="--c:${d.color}">
+          <p>${esc(D.desc)}</p>
+          <p><strong>Strength:</strong> ${esc(D.strength)}<br><strong>Blind spot:</strong> ${esc(D.blind)}</p>
+          ${types ? `<p class="small"><strong>Types that feed it:</strong></p><div class="types wrap">${types}</div>` : ""}
+          ${traits.length ? `<p class="small"><strong>Traits that feed it:</strong> ${esc(traits.join(", "))}</p>` : ""}
+          <p class="small"><strong>On your team:</strong> ${mine.length ? esc(mine.join(", ")) : "nobody leans hard this way"}</p>
+        </div>
+      </details>`;
+    };
 
     result.innerHTML = `
       <section class="sign-card" style="--c1:${r.sign.color};--c2:${r.sign.color2}">
@@ -143,14 +166,13 @@ const TEAM_SIZE = 6;
       <section class="panel two-col">
         <div>
           <h2>${esc(r.sign.title)}</h2>
-          <p>${esc(r.about)}</p>
-          <p><strong>Strength:</strong> ${esc(r.strength)}</p>
-          <p><strong>Blind spot:</strong> ${esc(r.blind)}</p>
+          <div class="top3">${r.top3.map((t, i) => `<span class="pill" style="--c:${t.color}"><b>${i + 1}</b> ${t.glyph} ${esc(t.title)}</span>`).join("")}</div>
+          <p>${esc(r.blend)}</p>
           <p><strong>Best battle buddy:</strong> ${esc(r.bestWith)}<br><strong>Natural rival:</strong> ${esc(r.clashWith)}</p>
         </div>
         <div>
           <h2>Your chart</h2>
-          <div class="bars">${r.profile.map(bar).join("")}</div>
+          <p class="small muted">Tap a sign to see what it means.</p><div class="bars">${r.profile.map(bar).join("")}</div>
         </div>
       </section>
 

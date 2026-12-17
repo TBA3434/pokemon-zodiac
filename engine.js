@@ -203,7 +203,7 @@
     const picks = team.map((p) => {
       const s = scorePick(p);
       add(totals, s);
-      return { p, text: pickText(p) };
+      return { p, text: pickText(p), dims: s };
     });
 
     // z-score each dimension against a random team of the same size
@@ -230,9 +230,8 @@
       combos: combos(ids),
       vibe: `${vibeSentence(team)} ${d1.teamLine}`,
       observations: observations(team).slice(0, 4),
-      about: d1.desc,
-      strength: d1.strength,
-      blind: d1.blind,
+      blend: `${d1.core} ${d2.mod} Rounding out your top three is the ${d3.title}, so ${d3.with} is part of the package too.`,
+      top3: ranked.slice(0, 3).map((k) => ({ title: DIMS[k].title, glyph: DIMS[k].glyph, color: DIMS[k].color })),
       bestWith: `The ${DIMS[d1.best].adj} ${DIMS[d1.best].title}`,
       clashWith: `The ${DIMS[d1.clash].adj} ${DIMS[d1.clash].title}`,
       profile: ranked.map((k) => ({ key: k, label: DIMS[k].title, color: DIMS[k].color, value: norm(k) })),

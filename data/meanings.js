@@ -11,6 +11,8 @@ window.DIMS = {
     blind: "You keep things around long after they stopped working for you.",
     best: "heart", clash: "ambition",
     teamLine: "A ride-or-die squad you would never put in the box.",
+    core: "At your core you're a Companion: you show up for people and you stay.",
+    mod: "Your loyal side points all of that at your people. You do it for them more than for yourself.",
   },
   fire: {
     title: "Brawler", adj: "Hot-Blooded", glyph: "▲", color: "#ff6b4a",
@@ -20,6 +22,8 @@ window.DIMS = {
     blind: "Your fuse is short, and not every fight is yours to fight.",
     best: "loyal", clash: "mind",
     teamLine: "A team that hits first and asks questions later.",
+    core: "At your core you're a Brawler: you meet problems head-on.",
+    mod: "Your hot-blooded side means you don't sit on it. When something matters, you act fast and loud.",
   },
   rebel: {
     title: "Contrarian", adj: "Underdog", glyph: "✕", color: "#b47cff",
@@ -29,6 +33,8 @@ window.DIMS = {
     blind: "Sometimes the popular thing is popular because it's good.",
     best: "wild", clash: "ambition",
     teamLine: "A team built out of everyone else's bench.",
+    core: "At your core you're a Contrarian: you go where the crowd isn't.",
+    mod: "Your underdog side means you do it your own way, with picks and opinions nobody else would choose.",
   },
   ambition: {
     title: "Champion", adj: "Relentless", glyph: "♛", color: "#f5c542",
@@ -38,6 +44,8 @@ window.DIMS = {
     blind: "Not everything is a ladder. Some things are just for fun.",
     best: "mind", clash: "rebel",
     teamLine: "A team built to go all the way.",
+    core: "At your core you're a Champion: you play to win.",
+    mod: "Your relentless side means you don't do it halfway. You want to win at it.",
   },
   heart: {
     title: "Guardian", adj: "Tender", glyph: "❤", color: "#ff8fb8",
@@ -47,6 +55,8 @@ window.DIMS = {
     blind: "You carry other people's weight and don't say when it's too much.",
     best: "loyal", clash: "fire",
     teamLine: "A team that takes care of its own.",
+    core: "At your core you're a Guardian: you protect what you love.",
+    mod: "Your tender side means it all comes from a soft place, even when it doesn't look like it.",
   },
   mind: {
     title: "Strategist", adj: "Calculated", glyph: "◈", color: "#5aa9ff",
@@ -56,6 +66,8 @@ window.DIMS = {
     blind: "You can overthink a simple thing into a complicated one.",
     best: "ambition", clash: "wild",
     teamLine: "A team that wins on the planning screen.",
+    core: "At your core you're a Strategist: you think before you move.",
+    mod: "Your calculated side means there's a plan behind it, even when it looks impulsive.",
   },
   wild: {
     title: "Wildcard", adj: "Chaotic", glyph: "ϟ", color: "#36d6e7",
@@ -65,6 +77,8 @@ window.DIMS = {
     blind: "Starting is your favorite part, and finishing is your least.",
     best: "rebel", clash: "grounded",
     teamLine: "A team that might win, and will definitely be loud about it.",
+    core: "At your core you're a Wildcard: you move first and figure it out mid-air.",
+    mod: "Your chaotic side means nobody, including you, knows exactly what you'll do next.",
   },
   grounded: {
     title: "Anchor", adj: "Steadfast", glyph: "■", color: "#c49a6c",
@@ -74,6 +88,8 @@ window.DIMS = {
     blind: "Change is hard for you, even when it's good.",
     best: "heart", clash: "wild",
     teamLine: "A team that simply does not move.",
+    core: "At your core you're an Anchor: you hold steady when others don't.",
+    mod: "Your steadfast side means once you've picked a lane, nobody pushes you off it.",
   },
 };
 
