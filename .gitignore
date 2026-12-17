@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+sprites_raw/
+pokemon_images.zip
+pokemon_images/

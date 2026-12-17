@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pokémon Zodiac: what your top 6 says about you</title>
+  <meta name="description" content="Pick your six favorite Pokémon and get your trainer sign." />
+  <meta property="og:title" content="Pokémon Zodiac" />
+  <meta property="og:description" content="Pick your six favorite Pokémon and get your trainer sign." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Start over">
+      <span class="brand-glyph">✦</span>
+      <span>Pokémon Zodiac</span>
+    </a>
+    <p class="tagline">Pick your top 6. Find out what they say about you.</p>
+  </header>
+
+  <!-- PICKER -->
+  <main id="picker">
+    <section class="team-bar" aria-label="Your team">
+      <ol class="slots" id="slots"></ol>
+      <div class="team-actions">
+        <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+        <button class="btn primary" id="readBtn" type="button" disabled>Pick 6 to reveal</button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input id="search" type="search" placeholder="Search name or number…" autocomplete="off" aria-label="Search Pokémon" />
+      <select id="genFilter" aria-label="Filter by generation"><option value="">All gens</option></select>
+      <select id="typeFilter" aria-label="Filter by type"><option value="">All types</option></select>
+      <span class="count" id="count"></span>
+    </section>
+
+    <section class="grid" id="grid" aria-label="All Pokémon"></section>
+  </main>
+
+  <!-- RESULT -->
+  <main id="result" hidden></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    Fan project for fun. Pokémon and all related names are trademarks of Nintendo, Creatures Inc. and GAME FREAK inc.
+  </footer>
+
+  <script src="data/pokemon.js"></script>
+  <script src="data/meanings.js"></script>
+  <script src="data/reads.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: pokemon-zodiac
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
